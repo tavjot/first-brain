@@ -1,0 +1,23 @@
+[Unit]
+Description=First Brain: every T3 Code project and result on one board (http://localhost:4747)
+After=t3code.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=%h/first-brain
+ExecStart=/usr/bin/env node %h/first-brain/server.mjs
+KillMode=mixed
+TimeoutStopSec=20
+Restart=on-failure
+RestartSec=5
+# T3 and its agents always go first.
+CPUWeight=50
+IOWeight=50
+MemoryHigh=700M
+MemoryMax=900M
+OOMPolicy=continue
+
+[Install]
+WantedBy=default.target
